@@ -18,7 +18,7 @@ export function DataCard() {
     const { meta: _m, ...rest } = data;
     const out = buildExport({ appVersion: "1.0.0", data: rest, now: new Date().toISOString() });
     const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `balancebody-export-${out.exportedAt.slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href);
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `balancedbody-export-${out.exportedAt.slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href);
     if (user) await getSupabase()?.from("audit_events").insert({ user_id: user.id, event: "data.exported" });
     toast("Your data has been downloaded.");
   };
@@ -36,7 +36,7 @@ export function DataCard() {
 
   return (
     <Card className="space-y-4" id="data"><h2 className="text-xl font-bold">Your data & account</h2>
-      <div className="rounded-2xl bg-surface2 p-3"><p className="font-semibold">{mode === "cloud" ? `Signed in as ${user?.email}` : "Using BalanceBody on this device only"}</p><SyncBadge /></div>
+      <div className="rounded-2xl bg-surface2 p-3"><p className="font-semibold">{mode === "cloud" ? `Signed in as ${user?.email}` : "Using Balanced Body on this device only"}</p><SyncBadge /></div>
       <p className="text-muted">Your information belongs to you. Download a copy any time, or delete everything permanently.</p>
       <div className="flex flex-col gap-3 sm:flex-row"><Button variant="soft" onClick={exportData}><Download size={18} aria-hidden /> Download my data</Button>
         <Button variant="outline" onClick={() => (pending ? setDlg("signout") : void signOut())}><LogOut size={18} aria-hidden /> {mode === "cloud" ? "Sign out" : "Clear this device"}</Button></div>
@@ -46,7 +46,7 @@ export function DataCard() {
       <Dialog open={dlg === "signout"} onClose={() => setDlg(null)} title="Some changes aren't saved yet" actions={<><Button variant="outline" onClick={() => setDlg(null)}>Stay signed in</Button><Button variant="danger" onClick={() => void signOut()}>Sign out anyway</Button></>}>
         <p>{pending} change{pending === 1 ? "" : "s"} haven&apos;t reached your account. Signing out clears this device, so those changes would be lost. Connect to the internet for a moment and they&apos;ll save automatically.</p></Dialog>
       <Dialog open={dlg === "delete"} onClose={() => setDlg(null)} title="Delete everything?" actions={<><Button variant="outline" onClick={() => setDlg(null)}>Keep my account</Button><Button variant="danger" disabled={typed !== "DELETE" || busy} onClick={del}>{busy ? "Deleting…" : "Delete permanently"}</Button></>}>
-        <Notice tone="danger" title="This can't be undone">{mode === "cloud" ? "Your account, workouts, journal, photos and supporter access will be permanently deleted." : "All BalanceBody data on this device will be permanently deleted."} Download your data first if you want a copy.</Notice>
+        <Notice tone="danger" title="This can't be undone">{mode === "cloud" ? "Your account, workouts, journal, photos and supporter access will be permanently deleted." : "All Balanced Body data on this device will be permanently deleted."} Download your data first if you want a copy.</Notice>
         <Field label='Type DELETE to confirm' htmlFor="dc"><Input id="dc" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" /></Field></Dialog>
     </Card>
   );

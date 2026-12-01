@@ -19,7 +19,7 @@ function SignIn() {
   const [msg, setMsg] = useState<{ tone: "danger" | "soft"; text: string } | null>(null); const [busy, setBusy] = useState(false);
 
   if (!isCloudConfigured() || !sb) return (
-    <div className="space-y-4"><Image src="/icons/icon-192.png" alt="" width={72} height={72} unoptimized /><h1 className="text-3xl font-bold">{BRAND.name}</h1><Notice title="Accounts aren't set up on this installation">BalanceBody is running in &ldquo;this device only&rdquo; mode. Your information stays in this browser. To enable accounts, add your Supabase keys (see the README).</Notice>
+    <div className="space-y-4"><Image src="/icons/icon-192.png" alt="" width={72} height={72} unoptimized /><h1 className="text-3xl font-bold">{BRAND.name}</h1><Notice title="Accounts aren't set up on this installation">Balanced Body is running in &ldquo;this device only&rdquo; mode. Your information stays in this browser. To enable accounts, add your Supabase keys (see the README).</Notice>
       <Link href="/" className={buttonClass({ size: "lg" }, "w-full")}>Continue on this device</Link></div>
   );
 
@@ -62,7 +62,7 @@ function SignIn() {
           {mode === "in" && <button className="min-h-11 font-semibold underline" onClick={() => setMode("magic")}>Email me a sign-in link instead</button>}
           {mode === "in" && <button className="min-h-11 font-semibold underline" onClick={() => setMode("reset")}>I forgot my password</button>}
           {mode === "in" && !INVITE_ONLY && <button className="min-h-11 font-semibold underline" onClick={() => setMode("up")}>New here? Create an account</button>}
-          {INVITE_ONLY && mode === "in" && <p className="text-sm text-muted">BalanceBody is invitation-only.</p>}
+          {INVITE_ONLY && mode === "in" && <p className="text-sm text-muted">Balanced Body is invitation-only.</p>}
         </div>
       </Card>
       <p className="text-center text-sm text-muted"><Link href="/privacy" className="underline">Privacy</Link> · <Link href="/terms" className="underline">Terms</Link></p>

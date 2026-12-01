@@ -1,4 +1,4 @@
-// Core domain types for BalanceBody. Pure data – no framework dependencies.
+// Core domain types for Balanced Body. Pure data – no framework dependencies.
 
 export type Requirement = "mat" | "chair" | "bands" | "dumbbells" | "bench" | "step";
 export type EquipmentKey =

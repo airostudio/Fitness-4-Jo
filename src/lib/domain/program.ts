@@ -233,7 +233,7 @@ export function programOverview(p: Program, prefs: Preferences, equipment: Equip
         : "You will begin with bodyweight movements. Add weights in Settings any time to unlock weighted exercises.",
     recoveryNote: "Leave at least one full day between strength sessions. Rest days are when your muscles adapt.",
     progression:
-      "Progress is based on how you actually perform. When you complete all sets at the top of the range with good technique and manageable effort over more than one session, BalanceBody will suggest a small step up – and you decide whether to take it.",
+      "Progress is based on how you actually perform. When you complete all sets at the top of the range with good technique and manageable effort over more than one session, Balanced Body will suggest a small step up – and you decide whether to take it.",
   };
 }
 

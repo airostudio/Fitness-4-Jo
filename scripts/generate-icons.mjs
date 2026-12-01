@@ -1,4 +1,4 @@
-// Builds every app icon from the supplied BalanceBody logo (public/brand/balancedbody-logo.webp).
+// Builds every app icon from the supplied Balanced Body logo (public/brand/balancedbody-logo.webp).
 // The source is a 1254px circular badge with a transparent surround; we crop to the circle, then downscale in steps for crisp small sizes.
 import { chromium } from "@playwright/test";
 import { readFileSync, writeFileSync } from "node:fs";

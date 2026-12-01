@@ -1,5 +1,5 @@
-# BalanceBody – guide for Claude (read this first)
-(Formerly "JoStrong". Brand name and domain live in `src/lib/brand.ts`: **BalanceBody**, `balancedbody.fit`. Internal storage identifiers keep the old `jostrong` prefix on purpose so existing installs keep their data.)
+# Balanced Body – guide for Claude (read this first)
+(Formerly "JoStrong". Brand name and domain live in `src/lib/brand.ts`: **Balanced Body**, `balancedbody.fit`. Internal storage identifiers keep the old `jostrong` prefix on purpose so existing installs keep their data.)
 
 Private home-strength PWA for Jo. Next.js 16 (App Router) · TypeScript strict · Tailwind 4 · Supabase (Postgres, Auth, Storage) · Vercel. Health-adjacent: safety and tone rules below are requirements, not preferences.
 

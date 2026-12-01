@@ -115,7 +115,7 @@ test.describe("data ownership", () => {
     await page.goto("/settings");
     const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download my data" }).click()]);
     const body = JSON.parse(await (await import("node:fs/promises")).readFile((await dl.path())!, "utf8"));
-    expect(body.format).toBe("balancebody-export"); expect(body.data.profile.name).toBe("Jo"); expect(body.data.meta).toBeUndefined();
+    expect(body.format).toBe("balancedbody-export"); expect(body.data.profile.name).toBe("Jo"); expect(body.data.meta).toBeUndefined();
     await page.getByRole("button", { name: /Delete my account and data/ }).click();
     const confirm = page.getByRole("button", { name: "Delete permanently" });
     await expect(confirm).toBeDisabled();

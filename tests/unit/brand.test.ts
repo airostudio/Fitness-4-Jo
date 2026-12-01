@@ -5,11 +5,14 @@ import { BRAND, SITE_URL } from "@/lib/brand";
 
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = path.join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 
-describe("BalanceBody branding", () => {
-  it("brand constants", () => { expect(BRAND.name).toBe("BalanceBody"); expect(BRAND.domain).toBe("balancedbody.fit"); expect(SITE_URL).toMatch(/^https?:\/\//); });
+describe("Balanced Body branding", () => {
+  it("the misspelling 'BalanceBody' (missing the d) never appears in the app, public files or docs", () => {
+    for (const f of [...walk("src"), ...walk("public").filter((p) => !/\.(png|webp)$/.test(p)), "README.md", "CLAUDE.md", "package.json", ...walk("docs")]) expect(readFileSync(f, "utf8"), f).not.toMatch(/BalanceBody|balancebody/i);
+  });
+  it("brand constants", () => { expect(BRAND.name).toBe("Balanced Body"); expect(BRAND.shortName).toBe("BalancedBody"); expect(BRAND.domain).toBe("balancedbody.fit"); expect(SITE_URL).toMatch(/^https?:\/\//); });
   it("the web manifest uses the new name and a maskable circular-logo icon set", () => {
     const m = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8"));
-    expect(m.name).toBe(BRAND.name); expect(m.short_name).toBe(BRAND.name);
+    expect(m.name).toBe(BRAND.name); expect(m.short_name).toBe(BRAND.shortName); expect(BRAND.shortName.length).toBeLessThanOrEqual(12);
     expect(m.icons.map((i: { purpose: string }) => i.purpose)).toEqual(expect.arrayContaining(["any", "maskable"]));
   });
   it("no user-facing 'JoStrong' remains in the app, public files or docs (storage identifiers stay lowercase on purpose)", () => {

@@ -41,7 +41,7 @@ export async function GET(req: Request) {
     const body = reminderCopy(prof?.name ?? "there", todayPlanned ? "today" : "dayBefore", `${p.user_id}${today}`);
     const { data: subs } = await sb.from("push_subscriptions").select("endpoint,p256dh,auth").eq("user_id", p.user_id);
     for (const s of subs ?? []) {
-      try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title: "BalanceBody", body, url: "/" })); sent++; }
+      try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title: "Balanced Body", body, url: "/" })); sent++; }
       catch (e) { if ((e as { statusCode?: number }).statusCode === 410) await sb.from("push_subscriptions").delete().eq("endpoint", s.endpoint); }
     }
     await sb.from("notification_preferences").update({ last_notified_for: today }).eq("user_id", p.user_id);

@@ -323,7 +323,7 @@ describe("data ownership: export", () => {
     sim.do((d, c) => A.saveJournal(d, c, { feeling: "Strong", achievement: "Did it" }));
     const { meta: _m, ...data } = sim.data;
     const out = buildExport({ appVersion: "1.0.0", data, now: sim.ctx.now });
-    expect(out.format).toBe("balancebody-export");
+    expect(out.format).toBe("balancedbody-export");
     const exp = out.data as typeof data;
     expect(exp.sessions).toHaveLength(1); expect(exp.sets).toHaveLength(5); expect(exp.journal).toHaveLength(1);
     expect(JSON.stringify(out)).not.toContain("queue");

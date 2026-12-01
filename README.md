@@ -1,4 +1,4 @@
-# BalanceBody
+# Balanced Body
 
 *A little stronger, every day.* — a private, mobile-first home strength companion (Next.js 16, TypeScript strict, Tailwind 4, Supabase, PWA).
 

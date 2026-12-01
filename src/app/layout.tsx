@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: BRAND.name, title: BRAND.name, description: BRAND.description, type: "website", url: SITE_URL },
   manifest: "/manifest.webmanifest",
   applicationName: BRAND.name,
-  appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: BRAND.shortName, statusBarStyle: "default" },
   icons: { icon: [{ url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" }, { url: "/icons/favicon-48.png", sizes: "48x48", type: "image/png" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/icons/apple-touch-icon.png" },
   robots: { index: false, follow: false }, // private app – keep out of search engines
 };

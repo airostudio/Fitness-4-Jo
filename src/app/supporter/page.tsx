@@ -33,7 +33,7 @@ export default function SupporterHome() {
   if (!owners) return <Spinner />;
   return (
     <div className="space-y-5">
-      <header className="flex items-center justify-between"><h1 className="text-3xl font-bold">Supporter view</h1><Link href="/" className="min-h-11 font-semibold underline">My BalanceBody</Link></header>
+      <header className="flex items-center justify-between"><h1 className="text-3xl font-bold">Supporter view</h1><Link href="/" className="min-h-11 font-semibold underline">My Balanced Body</Link></header>
       {!owners.length && <EmptyState title="Nobody is sharing with you right now">If you were invited, open your invitation link again while signed in with the invited email address. If access was revoked, it ends immediately.</EmptyState>}
       {owners.map((o) => {
         const v = views[o.owner_id];

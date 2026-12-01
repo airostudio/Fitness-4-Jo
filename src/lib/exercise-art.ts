@@ -1,7 +1,7 @@
 import { exerciseImages } from "./exercise-images";
 
 /**
- * Bridges the supplied image set (keyed by its own slugs) to BalanceBody's exercise ids.
+ * Bridges the supplied image set (keyed by its own slugs) to Balanced Body's exercise ids.
  * Only slugs that differ need listing. The supplied files are not modified.
  */
 const ID_TO_SLUG: Record<string, string> = {

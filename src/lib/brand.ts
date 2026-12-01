@@ -4,7 +4,8 @@
  * localStorage keys, service-worker cache prefix) intentionally keep their original "jostrong" prefix so existing installs keep their data.
  */
 export const BRAND = {
-  name: "BalanceBody",
+  name: "Balanced Body",
+  shortName: "BalancedBody", // home-screen label (≈12 characters max)
   domain: "balancedbody.fit",
   tagline: "A little stronger, every day.",
   description: "A little stronger, every day. Your private home strength and wellness companion.",

@@ -1,8 +1,8 @@
 {
-  "name": "balancebody",
+  "name": "balancedbody",
   "version": "1.0.0",
   "private": true,
-  "description": "BalanceBody – a private home strength and wellness companion",
+  "description": "Balanced Body – a private home strength and wellness companion",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

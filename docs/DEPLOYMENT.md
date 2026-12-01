@@ -1,6 +1,6 @@
 # Deployment (Vercel + Supabase)
 
-Status: **not deployed.** No BalanceBody Supabase or Vercel project exists in the connected accounts, and none was created automatically. Follow these steps.
+Status: **not deployed.** No Balanced Body Supabase or Vercel project exists in the connected accounts, and none was created automatically. Follow these steps.
 
 ## 1. Supabase
 1. Create a project (choose a region near Melbourne, e.g. `ap-southeast-2`). Note the project URL, anon key and service-role key.
@@ -30,9 +30,9 @@ Verify the database: paste `supabase/verify.sql` into the SQL editor. No `PROBLE
 3. Supabase → Authentication → URL configuration: Site URL `https://balancedbody.fit`; keep the old `*.vercel.app` URL as an extra redirect during the changeover, plus add `https://balancedbody.fit/auth/callback`. Remove the old one when finished.
 4. Re-send any outstanding supporter invitation links (they embed the old origin).
 5. **A new domain is a new browser origin.** Installed PWAs, offline data on a device and push subscriptions do not carry over. Accounts and cloud-synced data do: sign in on the new domain, reinstall to the Home Screen, and re-enable notifications. Users with data only on the old origin (local mode) should download their data first.
-6. Naming note: the app is called *BalanceBody* but the domain is *balancedbody.fit* (with a "d"). If that is unintentional, change `BRAND` in `src/lib/brand.ts` and the manifest.
+6. Naming note: the app is called *Balanced Body* but the domain is *balancedbody.fit* (with a "d"). If that is unintentional, change `BRAND` in `src/lib/brand.ts` and the manifest.
 
-## 3. Sharing BalanceBody with Jo
+## 3. Sharing Balanced Body with Jo
 1. Invite Jo's email in Supabase (step 1.5). She receives a sign-in email.
 2. Send her the production URL. On Android Chrome: menu → *Install app*. On iPhone: Safari → Share → *Add to Home Screen* (needed for notifications, iOS 16.4+).
 3. She signs in, completes onboarding, and her programme is created. Optionally walk her through Settings → Private supporter (off by default).

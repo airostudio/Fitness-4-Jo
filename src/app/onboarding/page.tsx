@@ -135,7 +135,7 @@ export default function Onboarding() {
 
       {step === 2 && (
         <Card className="space-y-6">
-          <Notice tone="peach" title="All of these questions are optional">We use your answers only to choose gentler exercise options. BalanceBody doesn&apos;t diagnose anything and is not a substitute for medical advice.
+          <Notice tone="peach" title="All of these questions are optional">We use your answers only to choose gentler exercise options. Balanced Body doesn&apos;t diagnose anything and is not a substitute for medical advice.
             <div className="mt-3"><Button variant="outline" size="sm" onClick={() => { setHealth(defaultHealth()); setStep(3); }}>Skip these questions</Button></div></Notice>
           <ChoiceGroup legend="How is your general mobility?" value={health.mobility} onChange={(v) => setH("mobility", v)} options={[{ value: "good", label: "I move freely" }, { value: "some", label: "A little stiff or limited" }, { value: "limited", label: "Quite limited" }]} />
           <ChoiceGroup legend="Can you rise from a chair comfortably?" value={health.chairRise} onChange={(v) => setH("chairRise", v)} options={[{ value: "easy", label: "Yes, easily" }, { value: "effort", label: "Yes, with some effort" }, { value: "difficult", label: "It's difficult" }]} />
