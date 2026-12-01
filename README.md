@@ -20,7 +20,7 @@ With no Supabase variables the app stores everything in the browser (IndexedDB) 
 | `npm test` | Vitest: domain rules, workout flow, auth gate/API, contrast, **Postgres RLS tests (PGlite running the real migrations)** |
 | `npm run test:e2e` | Playwright (mobile viewport): onboarding, workout, offline, calendar, export/delete, accessibility (axe) |
 | `npm run gen:seed` | Regenerate `supabase/migrations/0004_seed_reference.sql` from the TypeScript library |
-| `npm run gen:icons` | Re-render PWA icons from `public/icons/icon.svg` |
+| `npm run gen:icons` | Rebuild every PWA icon/favicon from the supplied logo `public/brand/balancedbody-logo.webp` |
 
 ## Services
 GitHub (CI), Vercel (hosting) and Supabase (database/auth) are documented in `docs/INTEGRATIONS.md`; Claude sessions find them via `.mcp.json` and `CLAUDE.md`.

@@ -18,10 +18,19 @@ describe("BalanceBody branding", () => {
       expect(text, f).not.toMatch(/JoStrong/);
     }
   });
-  it("the logo is a circle with an accessible name and is referenced for favicon and PWA", () => {
-    const svg = readFileSync("public/icons/icon.svg", "utf8");
-    expect(svg).toMatch(/<circle[^>]*r="248"/); expect(svg).toMatch(/aria-label="BalanceBody logo/);
-    expect(readFileSync("src/app/layout.tsx", "utf8")).toContain("/icons/icon.svg");
+  it("the supplied logo is kept as the source, and every icon is built from it with the right dimensions", () => {
+    expect(statSync("public/brand/balancedbody-logo.webp").size).toBeGreaterThan(10_000);
+    const dims = (f: string) => { const b = readFileSync(`public/icons/${f}`); expect(b.subarray(1, 4).toString()).toBe("PNG"); return [b.readUInt32BE(16), b.readUInt32BE(20), b[25]] as const; };
+    for (const [f, s] of [["icon-512.png", 512], ["maskable-512.png", 512], ["icon-192.png", 192], ["apple-touch-icon.png", 180], ["favicon-32.png", 32], ["favicon-48.png", 48]] as const) {
+      const [w, h] = dims(f); expect([f, w, h]).toEqual([f, s, s]);
+    }
+    expect(dims("icon-192.png")[2]).toBe(6); // RGBA: the circular badge keeps transparent corners
+  });
+  it("favicon, Apple icon and manifest icons all point at files that exist", () => {
+    const layout = readFileSync("src/app/layout.tsx", "utf8");
+    for (const f of layout.match(/\/icons\/[\w.-]+\.png/g) ?? []) expect(() => statSync(`public${f}`), f).not.toThrow();
+    for (const i of JSON.parse(readFileSync("public/manifest.webmanifest", "utf8")).icons) expect(() => statSync(`public${i.src}`), i.src).not.toThrow();
+    expect(() => statSync("public/icons/icon.svg")).toThrow(); // the earlier placeholder logo is gone
   });
   it("persisted storage keys were NOT renamed (existing installs keep their data)", () => {
     expect(readFileSync("src/lib/store/persist.ts", "utf8")).toContain('createStore("jostrong", "kv")');

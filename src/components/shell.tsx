@@ -58,7 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="md:flex">
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-safe backdrop-blur md:static md:inset-auto md:sticky md:top-0 md:h-dvh md:w-64 md:shrink-0 md:border-r md:border-t-0 md:p-5">
-        <p className="mb-6 hidden items-center gap-3 md:flex"><Image src="/icons/icon.svg" alt="" width={48} height={48} unoptimized /><span><span className="block text-2xl font-extrabold text-primary">{BRAND.name}</span><span className="block text-sm text-muted">{BRAND.tagline}</span></span></p>
+        <p className="mb-6 hidden items-center gap-3 md:flex"><Image src="/icons/icon-192.png" alt="" width={48} height={48} unoptimized /><span><span className="block text-2xl font-extrabold text-primary">{BRAND.name}</span><span className="block text-sm text-muted">{BRAND.tagline}</span></span></p>
         <ul className="mx-auto flex max-w-xl justify-around md:block md:space-y-1">
           {NAV.map(({ href, label, Icon }) => {
             const active = href === "/" ? path === "/" : path.startsWith(href);
@@ -78,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </nav>
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 pb-32 pt-6 md:px-8 md:pb-10">
         <div className="mb-4 flex items-center justify-between gap-3 md:hidden">
-          <span className="flex items-center gap-2 text-lg font-extrabold text-primary"><Image src="/icons/icon.svg" alt="" width={32} height={32} unoptimized priority />{BRAND.name}</span>
+          <span className="flex items-center gap-2 text-lg font-extrabold text-primary"><Image src="/icons/icon-192.png" alt="" width={36} height={36} unoptimized priority />{BRAND.name}</span>
           <SyncBadge />
         </div>
         {content}
