@@ -1,4 +1,4 @@
-/* JoStrong service worker.
+/* BalanceBody service worker.
  * - Caches the app shell and static assets so workouts open offline.
  * - NEVER caches /api/*, /auth/* or Supabase traffic (personal data and sessions stay out of the cache).
  * - Personal data lives in IndexedDB (per account) and is wiped on sign-out; this worker also deletes its runtime cache then.
@@ -69,7 +69,7 @@ self.addEventListener("fetch", (event) => {
 });
 
 self.addEventListener("push", (event) => {
-  let data = { title: "JoStrong", body: "Ready for a little strength training today?", url: "/" };
+  let data = { title: "BalanceBody", body: "Ready for a little strength training today?", url: "/" };
   try { if (event.data) data = { ...data, ...event.data.json() }; } catch { /* use defaults */ }
   event.waitUntil(self.registration.showNotification(data.title, { body: data.body, icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", data: { url: data.url }, tag: "jostrong-reminder" }));
 });

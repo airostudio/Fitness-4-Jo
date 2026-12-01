@@ -1,5 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { BRAND } from "@/lib/brand";
 import { useState } from "react";
 import { EQUIPMENT_LABELS } from "@/lib/domain/equipment";
 import { programOverview, generateProgram, screen } from "@/lib/domain/program";
@@ -88,7 +89,7 @@ export default function Onboarding() {
         <HeroArt />
         <div className="hero-body p-6 pb-20">
           <p className="text-sm font-semibold opacity-90">Step {step + 1} of {STEPS.length}</p>
-          <h1 className="text-3xl font-extrabold">{step === 0 ? "Welcome to JoStrong" : STEPS[step]}</h1>
+          <h1 className="text-3xl font-extrabold">{step === 0 ? `Welcome to ${BRAND.name}` : STEPS[step]}</h1>
           <p className="mt-1 max-w-xs opacity-95">{step === 0 ? "A little stronger, every day. Let's set things up around you. Everything is optional unless marked." : ["", "Tell us where you're starting from.", "Only what helps us choose gentler options.", "We only pick what you can do.", "What would make this worthwhile?", "Here's your plan."][step]}</p>
           <div className="mt-4 flex gap-1.5" aria-hidden>{STEPS.map((_, i) => <span key={i} className={`h-2 flex-1 rounded-full ${i <= step ? "bg-white" : "bg-white/30"}`} />)}</div>
           <div className="sr-only"><ProgressBar value={step + 1} max={STEPS.length} label="Setup progress" /></div>
@@ -134,7 +135,7 @@ export default function Onboarding() {
 
       {step === 2 && (
         <Card className="space-y-6">
-          <Notice tone="peach" title="All of these questions are optional">We use your answers only to choose gentler exercise options. JoStrong doesn&apos;t diagnose anything and is not a substitute for medical advice.
+          <Notice tone="peach" title="All of these questions are optional">We use your answers only to choose gentler exercise options. BalanceBody doesn&apos;t diagnose anything and is not a substitute for medical advice.
             <div className="mt-3"><Button variant="outline" size="sm" onClick={() => { setHealth(defaultHealth()); setStep(3); }}>Skip these questions</Button></div></Notice>
           <ChoiceGroup legend="How is your general mobility?" value={health.mobility} onChange={(v) => setH("mobility", v)} options={[{ value: "good", label: "I move freely" }, { value: "some", label: "A little stiff or limited" }, { value: "limited", label: "Quite limited" }]} />
           <ChoiceGroup legend="Can you rise from a chair comfortably?" value={health.chairRise} onChange={(v) => setH("chairRise", v)} options={[{ value: "easy", label: "Yes, easily" }, { value: "effort", label: "Yes, with some effort" }, { value: "difficult", label: "It's difficult" }]} />

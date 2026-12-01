@@ -1,5 +1,7 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { signInSchema } from "@/lib/domain/schemas";
@@ -17,7 +19,7 @@ function SignIn() {
   const [msg, setMsg] = useState<{ tone: "danger" | "soft"; text: string } | null>(null); const [busy, setBusy] = useState(false);
 
   if (!isCloudConfigured() || !sb) return (
-    <div className="space-y-4"><h1 className="text-3xl font-bold">JoStrong</h1><Notice title="Accounts aren't set up on this installation">JoStrong is running in &ldquo;this device only&rdquo; mode. Your information stays in this browser. To enable accounts, add your Supabase keys (see the README).</Notice>
+    <div className="space-y-4"><Image src="/icons/icon.svg" alt="" width={72} height={72} unoptimized /><h1 className="text-3xl font-bold">{BRAND.name}</h1><Notice title="Accounts aren't set up on this installation">BalanceBody is running in &ldquo;this device only&rdquo; mode. Your information stays in this browser. To enable accounts, add your Supabase keys (see the README).</Notice>
       <Link href="/" className={buttonClass({ size: "lg" }, "w-full")}>Continue on this device</Link></div>
   );
 
@@ -47,7 +49,7 @@ function SignIn() {
   const titles = { in: "Welcome back", up: "Create your private account", magic: "Email me a sign-in link", reset: "Reset your password" } as const;
   return (
     <div className="space-y-5">
-      <header className="text-center"><p className="text-3xl font-extrabold text-primary">JoStrong</p><p className="text-muted">A little stronger, every day.</p></header>
+      <header className="flex flex-col items-center gap-3 text-center"><Image src="/icons/icon.svg" alt="" width={88} height={88} unoptimized priority /><p className="text-3xl font-extrabold text-primary">{BRAND.name}</p><p className="text-muted">{BRAND.tagline}</p></header>
       <Card className="space-y-4"><h1 className="text-2xl font-bold">{titles[mode]}</h1>
         <form onSubmit={submit} className="space-y-4" noValidate>
           <Field label="Email" htmlFor="em"><Input id="em" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
@@ -60,7 +62,7 @@ function SignIn() {
           {mode === "in" && <button className="min-h-11 font-semibold underline" onClick={() => setMode("magic")}>Email me a sign-in link instead</button>}
           {mode === "in" && <button className="min-h-11 font-semibold underline" onClick={() => setMode("reset")}>I forgot my password</button>}
           {mode === "in" && !INVITE_ONLY && <button className="min-h-11 font-semibold underline" onClick={() => setMode("up")}>New here? Create an account</button>}
-          {INVITE_ONLY && mode === "in" && <p className="text-sm text-muted">JoStrong is invitation-only.</p>}
+          {INVITE_ONLY && mode === "in" && <p className="text-sm text-muted">BalanceBody is invitation-only.</p>}
         </div>
       </Card>
       <p className="text-center text-sm text-muted"><Link href="/privacy" className="underline">Privacy</Link> · <Link href="/terms" className="underline">Terms</Link></p>

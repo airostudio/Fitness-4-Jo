@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#304A3B"/><circle cx="256" cy="256" r="176" fill="#829B87" opacity=".35"/><g fill="none" stroke="#F9F7F2" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M150 256h212"/><path d="M130 200v112M92 224v64M382 200v112M420 224v64"/></g><path d="M256 120c-18 36-18 60 0 84 18-24 18-48 0-84Z" fill="#EBC9BA"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BalanceBody logo: a flexed arm inside a circle">
+  <defs>
+    <linearGradient id="bb-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b6f5a"/><stop offset="1" stop-color="#243a2d"/></linearGradient>
+    <clipPath id="bb-in"><circle cx="256" cy="256" r="214"/></clipPath>
+  </defs>
+  <circle cx="256" cy="256" r="248" fill="url(#bb-bg)"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#f9f7f2" stroke-width="9" opacity=".92"/>
+  <g clip-path="url(#bb-in)">
+    <g fill="#f9f7f2" stroke="#f9f7f2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 352 H292 L342 200" fill="none" stroke-width="84"/>
+      <path d="M0 330 C60 268 130 216 214 220 C262 226 292 262 300 318 Z" stroke-width="10"/>
+      <rect x="292" y="96" width="122" height="112" rx="40" transform="rotate(-12 353 152)" stroke="none"/>
+    </g>
+    <path d="M118 298 C140 254 188 238 226 254 C252 264 268 284 276 308" fill="none" stroke="#ebc9ba" stroke-width="11" stroke-linecap="round"/>
+    <g stroke="#243a2d" stroke-width="7" stroke-linecap="round" opacity=".5" fill="none">
+      <path d="M324 112 L320 156 M349 106 L345 156 M375 110 L371 156"/>
+      <path d="M308 172 C332 190 368 188 396 166"/>
+    </g>
+    <path d="M286 372 C300 366 310 356 314 344" stroke="#243a2d" stroke-width="7" stroke-linecap="round" opacity=".28" fill="none"/>
+  </g>
+</svg>

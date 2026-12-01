@@ -1,5 +1,5 @@
 # Minimal Supabase CLI config for local development (`supabase start`).
-project_id = "jostrong"
+project_id = "balancebody"
 
 [api]
 enabled = true

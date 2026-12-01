@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------ JoStrong design tokens
+/* ------------------------------------------------------------------ BalanceBody design tokens
    Palette per the brief; text colours are darkened/adjusted where needed for WCAG AA (verified in tests/unit/contrast.test.ts).
    Sage (#829B87) is decorative only – never used for body text on light surfaces (2.9:1). */
 :root {

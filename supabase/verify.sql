@@ -1,4 +1,4 @@
--- JoStrong deployment check. Paste into the Supabase SQL editor (read-only; changes nothing).
+-- BalanceBody deployment check. Paste into the Supabase SQL editor (read-only; changes nothing).
 -- Every row returned under "PROBLEM" needs fixing. An empty "PROBLEM" list means the checks passed.
 with expected_tables(t) as (values
   ('profiles'),('user_preferences'),('equipment_inventory'),('health_considerations'),('fitness_goals'),('notification_preferences'),('push_subscriptions'),

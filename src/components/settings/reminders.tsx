@@ -43,7 +43,7 @@ export function RemindersCard() {
         <Switch label="Heads-up the day before" checked={n.dayBefore} onChange={(v) => set({ dayBefore: v })} />
         <p className="text-sm text-muted">Times use your timezone ({data.preferences.timezone}).</p>
       </>}
-      {ios && !standalone && <Notice tone="peach" title="On iPhone or iPad">Notifications only work once JoStrong is added to your Home Screen: tap Share, then &ldquo;Add to Home Screen&rdquo;, open it from there, then turn reminders on. Requires iOS 16.4 or newer.</Notice>}
+      {ios && !standalone && <Notice tone="peach" title="On iPhone or iPad">Notifications only work once BalanceBody is added to your Home Screen: tap Share, then &ldquo;Add to Home Screen&rdquo;, open it from there, then turn reminders on. Requires iOS 16.4 or newer.</Notice>}
       {mode === "local" && <Notice>Push reminders need an account (so we can reach your device). In-app reminders on your Home screen work either way.</Notice>}
       {mode === "cloud" && !VAPID && <Notice>Push notifications aren&apos;t set up on this installation yet, so you&apos;ll see reminders inside the app.</Notice>}
       {perm === "denied" && <Notice tone="warn">Notifications are blocked in your browser settings. You&apos;ll still see in-app reminders.</Notice>}

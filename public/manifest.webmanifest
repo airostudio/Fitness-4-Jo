@@ -1,6 +1,6 @@
 {
-  "name": "JoStrong",
-  "short_name": "JoStrong",
+  "name": "BalanceBody",
+  "short_name": "BalanceBody",
   "description": "A little stronger, every day. Your private home strength and wellness companion.",
   "id": "/",
   "start_url": "/?source=pwa",

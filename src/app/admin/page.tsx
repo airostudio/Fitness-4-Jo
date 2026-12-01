@@ -42,7 +42,7 @@ export default function AdminPage() {
   }, [sb, tick]);
 
   if (state === "loading") return <Spinner />;
-  if (state === "denied") return <Notice tone="warn" title="Not authorised">This area is for administrators only. <Link href="/" className="font-semibold underline">Back to JoStrong</Link></Notice>;
+  if (state === "denied") return <Notice tone="warn" title="Not authorised">This area is for administrators only. <Link href="/" className="font-semibold underline">Back to BalanceBody</Link></Notice>;
   const cur = rows.find((r) => r.id === sel);
   const note = (t: string) => { setMsg(t); setTimeout(() => setMsg(null), 4000); };
 
@@ -63,7 +63,7 @@ export default function AdminPage() {
           <Notice>Only media you own or have permission to use. A licence is required and nothing shows to users until you tick approved.</Notice>
           <Field label="HTTPS URL" htmlFor="mu"><Input id="mu" type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" /></Field>
           <Field label="Type" htmlFor="mk"><Select id="mk" value={kind} onChange={(e) => setKind(e.target.value)}><option value="video">Video</option><option value="animation">Animation</option><option value="image">Image</option></Select></Field>
-          <Field label="Licence / permission (required)" htmlFor="ml"><Input id="ml" value={licence} onChange={(e) => setLicence(e.target.value)} placeholder="e.g. Original work, owned by JoStrong" /></Field>
+          <Field label="Licence / permission (required)" htmlFor="ml"><Input id="ml" value={licence} onChange={(e) => setLicence(e.target.value)} placeholder="e.g. Original work, owned by BalanceBody" /></Field>
           <Button disabled={!url.startsWith("https://") || licence.length < 3} onClick={async () => { const { error } = await sb!.from("exercise_media").insert({ exercise_id: cur.id, kind, url, licence, approved: true }); if (!error) { await audit("admin.media.approved"); setUrl(""); setLicence(""); } note(error ? "Couldn't add media." : "Media approved."); }}>Add &amp; approve</Button>
         </>}
       </Card>

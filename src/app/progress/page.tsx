@@ -87,7 +87,7 @@ export default function ProgressPage() {
       <section aria-labelledby="why" className="space-y-3"><h2 id="why" className="text-xl font-bold">Why my plan changed</h2>
         <Card>{decisions.length ? <ul className="divide-y divide-line">{decisions.map((d) => { const r = data.recommendations.find((x) => x.id === d.recommendationId);
           return <li key={d.id} className="py-3"><p className="font-semibold">{exerciseName(d.exerciseId)} · <Badge tone={d.decision === "accepted" ? "soft" : "lavender"}>{d.decision === "accepted" ? "You said yes" : d.decision === "declined" ? "You said no thanks" : "Asked later"}</Badge></p>
-            <p className="text-sm text-muted">{r?.message}</p></li>; })}</ul> : <p className="text-muted">When JoStrong suggests a change and you decide, it is recorded here with the reasons.</p>}</Card>
+            <p className="text-sm text-muted">{r?.message}</p></li>; })}</ul> : <p className="text-muted">When BalanceBody suggests a change and you decide, it is recorded here with the reasons.</p>}</Card>
       </section>
 
       <section aria-labelledby="hist" className="space-y-3"><h2 id="hist" className="text-xl font-bold">Workout history</h2>

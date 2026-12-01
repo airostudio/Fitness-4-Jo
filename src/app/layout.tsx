@@ -3,13 +3,16 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { AppProvider } from "@/lib/store/provider";
 import { AppShell } from "@/components/shell";
+import { BRAND, SITE_URL } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: { default: "JoStrong", template: "%s · JoStrong" },
-  description: "A little stronger, every day. Your private home strength and wellness companion.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: BRAND.name, template: `%s · ${BRAND.name}` },
+  description: BRAND.description,
+  openGraph: { siteName: BRAND.name, title: BRAND.name, description: BRAND.description, type: "website", url: SITE_URL },
   manifest: "/manifest.webmanifest",
-  applicationName: "JoStrong",
-  appleWebApp: { capable: true, title: "JoStrong", statusBarStyle: "default" },
+  applicationName: BRAND.name,
+  appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: "default" },
   icons: { icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/icons/apple-touch-icon.png" },
   robots: { index: false, follow: false }, // private app – keep out of search engines
 };
