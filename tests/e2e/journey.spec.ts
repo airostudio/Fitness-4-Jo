@@ -147,6 +147,8 @@ test.describe("offline", () => {
     await page.getByText("Great", { exact: true }).click(); await page.getByText("Recovered", { exact: true }).click(); await page.getByText("No", { exact: true }).first().click();
     await page.getByRole("button", { name: "Start workout" }).click();
     await page.getByRole("button", { name: "COMPLETE SET" }).click();
+    await expect(page.getByRole("timer", { name: "Rest timer" })).toBeVisible(); // wait for the confirmation a person would see
+    await page.waitForTimeout(300);
     await page.reload();
     await expect(page.getByRole("heading", { name: "Chair Squat", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: /Set 1/ })).toBeVisible();
